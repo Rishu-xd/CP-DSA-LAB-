@@ -1,11 +1,11 @@
 #include <iostream>
 using namespace std;
 
-int main()
+struct Node {
+    int val ;
+    Node* next;
+    Node(int x) : val(x), next(nullptr) {}
+    Node(int x, Node* nextNode) : val(x), next(nextNode) {}
+};
 
-
-{
-
-cout<<"Hello, World!" << endl;
-    return 0;
-}
+Node* head = new Node(1, new Node(2, new Node(3)));
