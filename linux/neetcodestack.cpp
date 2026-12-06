@@ -3,13 +3,34 @@
 using namespace std;
 
 int main() {
-    stack<int> s;
-    s.push(1);
-    s.push(2);
-    s.push(3);
-    while (!s.empty()) {
-        cout << s.top() << " ";
-        s.pop();
+    string str = "[(]";
+    stack<char> s;
+    
+for (int i = 0 ;  i<str.size(); i++ ){
+    if (str[i] == '(' || str[i] == '{' || str[i] == '['){
+        s.push(str[i]);
+     }
+     else {
+               if (s.size() == 0){
+                   cout << "Not Balanced" << endl;
+                     return 0;
+          }
+
+          if ((s.top() == '(' && str[i] == ')') ||
+              (s.top() == '{' && str[i] == '}') ||
+              (s.top() == '[' && str[i] == ']')) {
+              s.pop();
+          } else {
+              cout << "Not Balanced" << endl;
+              return 0;
+          }
+     
+    }
+}   
+    if (s.size() == 0){
+        cout << "Balanced" << endl;
+    } else {
+        cout << "Not Balanced" << endl;
     }
     return 0;
 }
